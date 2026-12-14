@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Secret for Muna 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #170b35, #54205f, #bd548f);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 25px;
+    border: 1px solid #ffffff55;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px #ff72c855;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    color: #ffb9e1;
+    font-size: 32px;
+    margin: 15px 0;
+    text-shadow: 0 0 15px #ff56b7;
+}
+
+h2 {
+    color: #ffd3ed;
+    font-size: 22px;
+    margin: 20px 0;
+}
+
+p {
+    color: #fff0fa;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+button {
+    display: block;
+    width: 100%;
+    border: 1px solid #ffffff66;
+    border-radius: 30px;
+    padding: 14px;
+    margin-top: 14px;
+    background: linear-gradient(90deg,#ed65b0,#a74dd5);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff8acb;
+}
+
+.small {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.letter {
+    padding: 20px;
+    border-radius: 20px;
+    background: #ffffff18;
+    border: 1px solid #ffffff55;
+    margin-top: 20px;
+}
+
+.name {
+    font-size: 46px;
+    letter-spacing: 7px;
+    color: #ffb5e0;
+    text-shadow: 0 0 10px #ff4cb8,
+                 0 0 30px #ff4cb8;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4cb8; }
+    to { text-shadow: 0 0 35px #ffffff; }
+}
+
+.envelope {
+    font-size: 85px;
+    cursor: pointer;
+    display: inline-block;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+.float {
+    position: fixed;
+    bottom: -40px;
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp 8s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+#progress {
+    color: #ffc3e5;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div id="game">
+
+        <div style="font-size:55px">🌸 🦋 🌸</div>
+
+        <h1>Hey Muna!</h1>
+
+        <p>
+            Someone made a tiny surprise
+            just for you.
+        </p>
+
+        <p>
+            No difficult questions.
+            Just a little fun and a few smiles. 💗
+        </p>
+
+        <button onclick="startGame()">
+            Start the little game ✨
+        </button>
+
+        <p class="small">Made with a little creativity ♡</p>
+
+    </div>
+</div>
+
+<script>
+
+const questions = [
+    {
+        question: "What makes your day better?",
+        answers: [
+            "A good song 🎧",
+            "A friend's message 💌",
+            "A beautiful surprise 🌸"
+        ]
+    },
+    {
+        question: "Do you believe in unexpected connections?",
+        answers: [
+            "Of course ❤️",
+            "Maybe 👀",
+            "Not really 😂"
+        ]
+    },
+    {
+        question: "What if someone smiles seeing your notification?",
+        answers: [
+            "That's adorable 🥹",
+            "Who is that? 👀",
+            "Haha, cute 😂"
+        ]
+    },
+    {
+        question: "Would you like to know if someone thinks you're special?",
+        answers: [
+            "Definitely ❤️",
+            "Maybe 🙈",
+            "Tell me! 😏"
+        ]
+    },
+    {
+        question: "What if that someone already talks to you?",
+        answers: [
+            "I have a guess 👀",
+            "Who could it be? 💗",
+            "Interesting... 🙈"
+        ]
+    }
+];
+
+let current = 0;
+let answers = [];
+
+const game = document.getElementById("game");
+
+function startGame() {
+    current = 0;
+    answers = [];
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = questions[current];
+
+    game.innerHTML = `
+        <div id="progress">
+            QUESTION ${current + 1} / ${questions.length}
+        </div>
+
+        <h2>${q.question}</h2>
+
+        ${q.answers.map((answer, index) => `
+            <button onclick="chooseAnswer(${index})">
+                ${answer}
+            </button>
+        `).join("")}
+
+        <p class="small">Choose honestly, Muna! 💕</p>
+    `;
+}
+
+function chooseAnswer(index) {
+    answers.push(index);
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        showEnvelope();
+    }
+}
+
+function showEnvelope() {
+    game.innerHTML = `
+        <h1>You did it, Muna! 💗</h1>
+
+        <p>You completed all five questions!</p>
+
+        <p>But wait... there's one last surprise.</p>
+
+        <div class="envelope" onclick="openLetter()">
+            💌
+        </div>
+
+        <p>Tap the envelope to open it.</p>
+    `;
+}
+
+function openLetter() {
+    game.innerHTML = `
+        <div style="font-size:45px">🌷</div>
+
+        <h1>A Little Secret...</h1>
+
+        <div class="letter">
+            <p>
+                Some people make ordinary
+                conversations feel special.
+            </p>
+
+            <p>
+                Some notifications make us smile
+                without any reason.
+            </p>
+
+            <p>
+                And sometimes, someone becomes
+                a beautiful part of an ordinary day.
+            </p>
+
+            <h2>Maybe you are that person. ❤️</h2>
+
+            <button onclick="revealName()">
+                One final surprise 👀
+            </button>
+        </div>
+    `;
+}
+
+function revealName() {
+    game.innerHTML = `
+        <h1>Okay Muna... 🙈</h1>
+
+        <p>Do you have any idea who created this?</p>
+
+        <div class="name">BIJAY</div>
+
+        <p>
+            Yes, it's me! 😂
+        </p>
+
+        <div class="letter">
+            <h2>For Muna 💗</h2>
+
+            <p>
+                I don't know what you think about me,
+                but I genuinely enjoy talking to you.
+            </p>
+
+            <p>
+                I just wanted to make you smile.
+            </p>
+
+            <h2>Stay happy, Muna! 🌸</h2>
+
+            <p class="small">
+                No pressure. Just a little something from Bijay.
+            </p>
+        </div>
+
+        <button onclick="startGame()">
+            Play Again 💕
+        </button>
+    `;
+}
+
+// Floating hearts and butterflies
+
+function createFloat() {
+    const item = document.createElement("div");
+
+    item.className = "float";
+
+    const symbols = ["💗", "🦋", "✨", "🌸", "💕"];
+
+    item.innerText =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 8000);
+}
+
+setInterval(createFloat, 650);
+
+</script>
+
+</body>
+</html>
